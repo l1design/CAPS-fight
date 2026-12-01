@@ -1,4 +1,4 @@
-# CAPS FIGHT — V1.1
+# CAPS FIGHT — V1.2
 
 Primeira versão com seis lutadores e dois modos singleplayer. Arena ENUMP. Node.js 18+; sem dependências externas.
 
@@ -46,3 +46,20 @@ GitHub + Render: Web Service, build command vazio ou `npm install`, start comman
 - Revisão dos contornos e transparência dos sprites e invocações; retratos Seven/Jon com fundo mais neutro.
 - Especial MILItante: aproximação, agarrão de 0,8 s em acerto sem bloqueio, roubo, dano e fuga. Dano base preservado em 34 HP.
 - Santa Yasmin: escala de 80% aplicada ao sprite, corpo de colisão e altura dos golpes/especial.
+
+## V1.2 — Mobile e logo
+- Logo oficial completo restaurado (o PNG anterior estava cortado), com ajuste responsivo sem deformação.
+- Joystick virtual esquerdo: arraste para os lados para andar e para baixo para agachar; solte para parar. O botão de pulo fica à direita, junto com soco, chute, defesa e poder. Suporte a múltiplos dedos (movimento e ataque ao mesmo tempo), inclusive guarda baixa.
+- Tentativa de tela cheia ao tocar em Jogar/Lutar em aparelho touch, além do botão ⛶ na barra da partida e da opção em Configurações. O bloqueio horizontal é tentado quando suportado; em retrato, o jogo pede para girar e pausa a luta. Em navegadores sem fullscreen, mantém a interface adaptada. No iPhone, adicionar o site à tela inicial pode ampliar a área disponível.
+- Arena preserva a proporção 16:9 sem cortar HUD; as faixas laterais em telas mais largas são aproveitadas para os controles. Respeita as áreas seguras do celular e a altura dinâmica do navegador.
+- Controles liberados ao perder foco, cancelar toque, mudar de tela ou pausar, evitando movimento preso. Teclado continua funcionando.
+- Testes: `npm test` verifica também direções do joystick, múltiplas entradas e limpeza de estado. Interface e toques simultâneos verificados no Chromium simulado (844×390, 667×375, 568×320); aviso vertical e teclado desktop verificados. Navegação direta no ambiente de teste bloqueada, portanto recursos carregados em memória; fullscreen real e celulares físicos ainda precisam ser validados.
+
+## Atualizar repositório existente (V1.1 → V1.2)
+Extraia o pacote de atualização diretamente dentro da pasta `caps-fight` já conectada ao GitHub, substituindo arquivos quando solicitado. Não apague a pasta oculta `.git`. No CMD dessa mesma pasta:
+```
+git add .
+git commit -m "CAPS FIGHT V1.2"
+git push
+```
+Se o Auto Deploy estiver ativo, o Render atualizará o serviço após o push.

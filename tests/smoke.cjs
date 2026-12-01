@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..');const els=new Map();function el(id){if(!els.has(id))els.set(id,{id,hidden:false,disabled:false,value:id==='difficulty'?'normal':'50',style:{},dataset:{},addEventListener(){},append(){},classList:{toggle(){}},getContext(){return new Proxy({createRadialGradient(){return{addColorStop(){}}}},{get(t,k){return t[k]??(()=>{})}})}});return els.get(id)}
 const sandbox={console,Math,Map,Set,Image:class{set src(v){this.width=80;this.height=100;this.onload?.()}},Audio:class{play(){return Promise.resolve()}pause(){}},window:{addEventListener(){}},document:{getElementById:el,querySelectorAll(){return[]},createElement(){return el('tmp'+Math.random())},addEventListener(){}},matchMedia(){return {matches:false}},requestAnimationFrame(){},setTimeout(){},clearTimeout(){}};vm.createContext(sandbox);
-for(let file of ['src/characters/roster.js','src/core/physics.js','src/audio/sound.js','src/combat/combat.js','src/ai/bot.js','src/game.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),sandbox,{filename:file});
+for(let file of ['src/characters/roster.js','src/core/physics.js','src/audio/sound.js','src/combat/combat.js','src/ai/bot.js','src/ui/mobile.js','src/game.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),sandbox,{filename:file});
 const run=s=>vm.runInContext(s,sandbox);
 run(`mode='game';phase='fight';fighters=[make('seven',380,1),make('jon',480,-1,true)];paused=false`);
 const jump=run(`(()=>{let [p,b]=fighters;let high=0;for(let i=0;i<130;i++){let sign=toward(p,b);move(p,1,i===0,false,false,1/120);physics(p,1/120);separate(p,b,sign);high=Math.max(high,p.y)}return {high,cross:p.x>b.x}})()`);assert(jump.high>147&&jump.cross,JSON.stringify(jump));console.log('PASS jump height and crossing',jump);
@@ -22,3 +22,12 @@ const duo=run(`(()=>{let choices=new Set();for(let i=0;i<100;i++){fighters=[make
 for(const id of ['seven','jon','langa','militante','yasmin','mt']){for(const [kind,n] of Object.entries({idle:4,walk:5,punch:4,kick:4,jump:4,hurt:4,victory:4,special:4})){for(let i=0;i<n;i++)assert(fs.existsSync(path.join(root,'assets',id,kind+i+'.png')));}}console.log('PASS all 198 fighter frames exist');
 const grab=run(`(()=>{fighters=[make('militante',200,1),make('seven',500,-1,true)];let [p,b]=fighters;projectiles=[];launchSpecial(p,1);for(let i=0;i<120&&projectiles[0]?.state!=='grab';i++)updateProjectiles(1/120);let initial=[b.hp,b.grabbed,projectiles[0]?.state];move(b,1,true,false,false,1/120);attack(b,'punch');physics(b,1/120);let locked=b.x===500&&!b.attack&&b.vy===0;for(let i=0;i<100;i++)updateProjectiles(1/120);return {initial,locked,hp:b.hp,stun:b.grabbed,exit:projectiles[0]?.state}})()`);assert(grab.initial[0]===100&&grab.initial[1]===.8&&grab.initial[2]==='grab'&&grab.locked&&grab.hp===66&&grab.stun===0&&grab.exit==='exit',JSON.stringify(grab));console.log('PASS wallet grab, stun, damage and escape',grab);
 assert.equal(run(`(()=>{let a=make('yasmin',200,1),b=make('seven',400,-1);return bodyBox(a).h/bodyBox(b).h})()`),.8);console.log('PASS Yasmin 80% visual and collision scale');
+
+assert.deepEqual(Array.from(run("stickDirection(45,0,45).directions")),['d']);
+assert.deepEqual(Array.from(run("stickDirection(-45,0,45).directions")),['a']);
+assert.deepEqual(Array.from(run("stickDirection(0,45,45).directions")),['s']);
+assert.equal(run("stickDirection(3,2,45).directions.length"),0);
+run("clearInput();touchHeld.set(1,['d']);touchHeld.set(2,['j']);syncInput()");assert.equal(run("keys.has('d')&&keys.has('j')&&pressed.has('j')"),true);
+run("touchHeld.delete(2);syncInput()");assert.equal(run("keys.has('d')&&!keys.has('j')"),true);
+run("keyboardHeld.add('d');touchHeld.delete(1);syncInput()");assert.equal(run("keys.has('d')"),true);
+run("clearInput()");assert.equal(run("keys.size+pressed.size+touchHeld.size"),0);console.log('PASS joystick, multi-touch, keyboard coexistence and input reset');
