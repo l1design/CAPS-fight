@@ -1,0 +1,39 @@
+music.mp3 <- Game Over.wav
+ui_hover.mp3 <- Arcade Games Beep.wav
+ui_click.mp3 <- Arcade Game Menu Button.wav
+ui_confirm.mp3 <- Arcade Games Open.wav
+ui_back.mp3 <- Menu Cancel.wav
+jump.mp3 <- arcade game jump.wav
+punch_swing.mp3 <- Punchy Whoosh Attack.wav
+punch_hit.mp3 <- HitHuman SME02_47.7.wav
+kick_swing.mp3 <- Fight Kick Whoosh.wav
+kick_hit.mp3 <- Football Tackle01.wav
+block.mp3 <- Fighting_Game_Designed_Defense_Block_Stop_Smack_Hit_Blast_Short_Airy_Bass.wav
+guard.mp3 <- Fighting_Game_Designed_Defense_Dodge_Evade_Clone_Shield_Switch_Activate_01.wav
+whoosh.mp3 <- Fast_Whoosh_ODC-0010-471.wav
+special_charge.mp3 <- Fighting_Game_Source_Foley_Synthesized_Digital_Analog_Synth_Transform_Transition_02.wav
+footstep.mp3 <- Footstep_Human_Concrete_Floor_Sneackers_Running_02_VADI.wav
+final_round.mp3 <- Announcer Saying Final Round 2.wav
+round_1.mp3 <- Announcer Game Rounds With Fight Pack 1.wav
+round_2.mp3 <- Announcer Game Rounds With Fight Pack 2.wav
+round_3.mp3 <- Announcer Game Rounds With Fight Pack 3.wav
+round_4.mp3 <- Announcer Game Rounds With Fight Pack 4.wav
+round_5.mp3 <- Announcer Game Rounds With Fight Pack 5.wav
+round_6.mp3 <- Announcer Game Rounds With Fight Pack 6.wav
+round_7.mp3 <- Announcer Game Rounds With Fight Pack 7.wav
+round_8.mp3 <- Announcer Game Rounds With Fight Pack 8.wav
+round_9.mp3 <- Announcer Game Rounds With Fight Pack 9.wav
+round_10.mp3 <- Announcer Game Rounds With Fight Pack 10.wav
+male_1.mp3 <- man male grunt hurt shout 2.wav
+male_2.mp3 <- man male grunt hurt shout 3.wav
+male_3.mp3 <- man male grunt hurt shout 4.wav
+male_4.mp3 <- man male grunt hurt shout 5.wav
+male_5.mp3 <- man male grunt hurt shout.wav
+female_1.mp3 <- woman female grunt hurt pain shout 1.wav
+female_2.mp3 <- woman female grunt hurt pain shout 2.wav
+female_3.mp3 <- woman female grunt hurt pain shout 3.wav
+female_4.mp3 <- woman female grunt hurt pain shout 4.wav
+female_5.mp3 <- woman female grunt hurt pain shout 5.wav
+female_6.mp3 <- woman female grunt hurt pain shout 6.wav
+female_7.mp3 <- woman female grunt hurt pain shout 7.wav
+female_8.mp3 <- woman female grunt hurt pain shout 8.wav

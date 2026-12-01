@@ -1,0 +1,1 @@
+Para usar as fontes da identidade sem depender da internet, instale as fontes Sora, Merdeka Fighter e ENEMY DEFEND no Windows, se você tiver licença. A interface usa fontes alternativas se não estiverem disponíveis. O logo original já está em PNG.
