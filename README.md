@@ -1,4 +1,4 @@
-# CAPS FIGHT — V1.2
+# CAPS FIGHT — V1.3
 
 Primeira versão com seis lutadores e dois modos singleplayer. Arena ENUMP. Node.js 18+; sem dependências externas.
 
@@ -55,11 +55,16 @@ GitHub + Render: Web Service, build command vazio ou `npm install`, start comman
 - Controles liberados ao perder foco, cancelar toque, mudar de tela ou pausar, evitando movimento preso. Teclado continua funcionando.
 - Testes: `npm test` verifica também direções do joystick, múltiplas entradas e limpeza de estado. Interface e toques simultâneos verificados no Chromium simulado (844×390, 667×375, 568×320); aviso vertical e teclado desktop verificados. Navegação direta no ambiente de teste bloqueada, portanto recursos carregados em memória; fullscreen real e celulares físicos ainda precisam ser validados.
 
-## Atualizar repositório existente (V1.1 → V1.2)
+## V1.3 — Câmera fixa no mobile
+- Bloqueio de zoom por pinça, toque duplo e deslocamento do navegador durante a luta; fora da luta, restaura o viewport normal. A arena mantém 960×540 e proporção 16:9.
+- Removidos os botões manuais de tela cheia no menu/configurações, aviso de rotação e combate mobile. A tentativa automática ao iniciar continua; se o navegador negar, o jogo usa a área disponível. Desktop mantém botão de fullscreen se suportado.
+- Joystick e botões continuam independentes, com multitouch. O bloqueio real de gestos e fullscreen precisa ser conferido em aparelhos físicos.
+
+## Atualizar repositório existente (V1.2 → V1.3)
 Extraia o pacote de atualização diretamente dentro da pasta `caps-fight` já conectada ao GitHub, substituindo arquivos quando solicitado. Não apague a pasta oculta `.git`. No CMD dessa mesma pasta:
 ```
 git add .
-git commit -m "CAPS FIGHT V1.2"
+git commit -m "CAPS FIGHT V1.3"
 git push
 ```
 Se o Auto Deploy estiver ativo, o Render atualizará o serviço após o push.

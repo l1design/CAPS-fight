@@ -11,19 +11,48 @@ function stickDirection(dx,dy,r){
   return {x,y,directions};
 }
 function isTouchDevice(){return matchMedia('(pointer: coarse)').matches||matchMedia('(hover: none) and (any-pointer: coarse)').matches;}
+const normalViewport='width=device-width,initial-scale=1,viewport-fit=cover';
+const fightViewport=normalViewport+',maximum-scale=1,user-scalable=no';
+let gestureLocked=false, fullscreenDenied=false;
+function setFightGestureLock(active){
+  gestureLocked=!!active&&isTouchDevice();
+  document.documentElement?.classList.toggle('fight-gesture-lock',gestureLocked);
+  const viewport=document.getElementById('gameViewport');
+  if(viewport?.setAttribute)viewport.setAttribute('content',gestureLocked?fightViewport:normalViewport);
+}
+// Pointer events still deliver each finger independently. Suppress the browser's
+// parallel touch/gesture defaults on the play surface, not menu buttons.
+function preventGameGesture(e){
+  if(!gestureLocked||!e.cancelable)return;
+  const isModal=e.target?.closest?.('#modal');
+  if(isModal&&e.touches?.length===1&&e.type==='touchmove')return;
+  const isSurface=e.target?.closest?.('#arena, #joystick, #touch, [data-key]');
+  if(isSurface||e.type.startsWith('gesture')||e.type==='dblclick'||(e.touches?.length||0)>1)e.preventDefault();
+}
+for(const name of ['touchstart','touchmove','touchend','gesturestart','gesturechange','gestureend','dblclick']){
+  document.addEventListener(name,preventGameGesture,{capture:true,passive:false});
+}
 function fullscreenActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
-async function changeFullscreen(toggle=false){
+function fullscreenSupported(){
   const root=document.documentElement;
+  return !!(root&&(root.requestFullscreen||root.webkitRequestFullscreen)&&(document.fullscreenEnabled!==false||document.webkitFullscreenEnabled===true));
+}
+function syncFullscreenButton(){
+  const button=document.getElementById('gameFullscreen');
+  if(!button)return;
+  // Mobile: no nonfunctional button or manual toggle; fullscreen is automatic.
+  button.hidden=isTouchDevice()||!fullscreenSupported()||fullscreenDenied;
+}
+async function changeFullscreen(toggle=false){
   if(fullscreenActive()){
-    if(toggle){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)try{await exit.call(document)}catch{} }
+    if(toggle){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)try{await exit.call(document)}catch{}}
     return;
   }
-  // Must be called from a direct user gesture. iOS/Safari may not implement this.
-  const request=root.requestFullscreen||root.webkitRequestFullscreen;
-  let ok=false;
-  if(request){try{await request.call(root);ok=fullscreenActive();}catch{}}
-  if(ok&&isTouchDevice()&&typeof screen!=='undefined'&&screen.orientation?.lock){try{await screen.orientation.lock('landscape')}catch{}}
-  const hint=document.getElementById('fullscreenHint');
-  if(hint){hint.hidden=ok;hint.textContent=ok?'':'Seu navegador não liberou a tela cheia. Gire o aparelho e use o modo horizontal; no iPhone, Adicionar à Tela de Início pode ampliar a área disponível.';}
-  const btn=document.getElementById('rotateFullscreen');if(btn)btn.textContent=ok?'TELA CHEIA ATIVA':'TELA CHEIA (SE DISPONÍVEL)';
+  if(!fullscreenSupported()){syncFullscreenButton();return;}
+  const root=document.documentElement,request=root.requestFullscreen||root.webkitRequestFullscreen;
+  try{await request.call(root);fullscreenDenied=!fullscreenActive();}catch{fullscreenDenied=true;}
+  if(fullscreenActive()&&isTouchDevice()&&typeof screen!=='undefined'&&screen.orientation?.lock){try{await screen.orientation.lock('landscape')}catch{}}
+  syncFullscreenButton();
 }
+for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,syncFullscreenButton);
+syncFullscreenButton();

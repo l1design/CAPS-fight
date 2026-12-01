@@ -31,3 +31,11 @@ run("clearInput();touchHeld.set(1,['d']);touchHeld.set(2,['j']);syncInput()");as
 run("touchHeld.delete(2);syncInput()");assert.equal(run("keys.has('d')&&!keys.has('j')"),true);
 run("keyboardHeld.add('d');touchHeld.delete(1);syncInput()");assert.equal(run("keys.has('d')"),true);
 run("clearInput()");assert.equal(run("keys.size+pressed.size+touchHeld.size"),0);console.log('PASS joystick, multi-touch, keyboard coexistence and input reset');
+// Browser gesture guard: only active in touch gameplay, does not swallow normal menu taps.
+run(`gestureLocked=true`);
+assert.equal(run(`(()=>{let canceled=false;preventGameGesture({type:'touchstart',cancelable:true,target:{closest(s){return s.includes('#arena')}},touches:[{},{}],preventDefault(){canceled=true}});return canceled})()`),true);
+assert.equal(run(`(()=>{let canceled=false;preventGameGesture({type:'gesturechange',cancelable:true,target:{},preventDefault(){canceled=true}});return canceled})()`),true);
+assert.equal(run(`(()=>{let canceled=false;preventGameGesture({type:'touchstart',cancelable:true,target:{closest(){return null}},touches:[{}],preventDefault(){canceled=true}});return canceled})()`),false);
+run(`gestureLocked=false`);
+assert.equal(run(`(()=>{let canceled=false;preventGameGesture({type:'dblclick',cancelable:true,target:{},preventDefault(){canceled=true}});return canceled})()`),false);
+console.log('PASS gesture guard and normal menu interaction');
