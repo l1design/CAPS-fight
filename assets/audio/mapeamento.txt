@@ -37,3 +37,4 @@ female_5.mp3 <- woman female grunt hurt pain shout 5.wav
 female_6.mp3 <- woman female grunt hurt pain shout 6.wav
 female_7.mp3 <- woman female grunt hurt pain shout 7.wav
 female_8.mp3 <- woman female grunt hurt pain shout 8.wav
+langa_solta_especial.mp3 <- áudio original fornecido pelo usuário (1,46 s)
